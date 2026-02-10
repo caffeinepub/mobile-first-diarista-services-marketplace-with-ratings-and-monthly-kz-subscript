@@ -1,0 +1,179 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T10:10:54.645Z",
+  "summary": "Diff adds a single Motoko backend actor with basic user profiles, diarista registration/browsing, and user-to-user blocking toggles, plus a mobile-first frontend shell (header with generated logo, bottom tabs, role-based routing) and several placeholder pages. Many core marketplace flows (bookings, reviews, subscriptions, messaging, notifications, reporting, and full admin management) are not evidenced as implemented in the provided diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Diarista profile management must include editable public profile fields (bio, services, base price in KZ, service area text, availability schedule, and photo gallery) with backend validation for required fields when publishing; clients can view rating summary.",
+      "reason": "Backend DiaristaProfile uses a single photoUrl (not a gallery), has no explicit service-area text field separate from city, uses priceRange instead of a base price, and no validation/publish state is shown. No rating summary fields are present.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Browse/search must support filtering and sorting by price, average rating, availability, and service type; list items must show average rating; detail view shows full profile.",
+      "reason": "Frontend BrowseDiaristas only filters by service type and sorts by price; there is no evidence of filtering by availability or sorting by rating, and no rating data model is shown in backend DiaristaProfile.",
+      "evidence": [
+        "frontend/src/pages/Client/BrowseDiaristas.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Implement booking flow (create request with date/time/address/notes/price, diarista accept/decline, status timeline, access control so only parties can view).",
+      "reason": "RequestBooking page explicitly alerts that booking functionality will be available soon, and Bookings pages are placeholders; backend shows no booking types or endpoints in the provided snippet.",
+      "evidence": [
+        "frontend/src/pages/Client/RequestBooking.tsx",
+        "frontend/src/pages/Bookings/List.tsx",
+        "frontend/src/pages/Bookings/Detail.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Post-service ratings and reviews (one per completed booking; average rating and recent reviews on diarista profiles; backend enforcement).",
+      "reason": "No review/rating types, storage, or endpoints are evidenced, and diarista profile type does not include rating aggregates or reviews.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/Diarista/PublicProfile"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Monthly subscription enforcement (5000 KZ/month) tracked per user with lastPaidAt/expiresAt/active; restrict key actions when expired.",
+      "reason": "No subscription state, amount constant, enforcement checks, or restricted-action logic is evidenced in backend or in the shown frontend pages/routes.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/BottomTabs.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Billing/subscription UI with status, expiration/next due date, billing history, and 'Mark as paid/Renew' updating backend + logging history.",
+      "reason": "A Subscription route exists, but no Subscription page implementation or backend renew/history endpoints are evidenced in the diff summary.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/BottomTabs.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "In-app messaging per booking with async threads (no websockets), unread indicators, and basic moderation/report action.",
+      "reason": "Messages routes/pages exist but are not evidenced as functional; backend shows no message thread model/endpoints, and there is no demonstrated unread tracking.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "In-app notifications for booking and message events; notifications list and mark-as-read; scoped to user.",
+      "reason": "Notifications route exists, but backend shows no notification creation/storage/endpoints in the provided snippet.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/HeaderBar.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Safety/trust: reporting (reason + optional note + timestamp) against counterparty from booking detail; admin block flag prevents new bookings/messages.",
+      "reason": "Backend shows a user-driven toggleBlockStatus but no reporting model/endpoints and no linkage to booking detail; no evidence of preventing new bookings/messages based on admin block status.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/Bookings/Detail.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Admin area (allowlisted principals configurable in backend) to manage users, diarista profiles, bookings, reports, and subscription overrides; report resolution and block/unblock.",
+      "reason": "Frontend admin pages exist, but AdminReports is only an empty placeholder and no bookings/subscription override/report resolution/block-unblock flows are evidenced. Backend admin capabilities beyond isAdmin checks are not shown in provided backend snippet.",
+      "evidence": [
+        "frontend/src/pages/Admin/Dashboard.tsx",
+        "frontend/src/pages/Admin/Reports.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Mobile-first responsive navigation and role-based IA across key flows (booking, messaging, subscription paywall states).",
+      "reason": "Bottom tab navigation and role-based tabs are implemented, but paywall/restriction states for subscription enforcement and the end-to-end booking/messaging flows are not evidenced as implemented.",
+      "evidence": [
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/navigation/BottomTabs.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Add all required generated static image assets under frontend/public/assets/generated (logo, onboarding illustration, empty-search, empty-messages) and render them in UI.",
+      "reason": "UI references the app logo and empty-search illustration, but the diff summary does not evidence the actual image files being added under frontend/public/assets/generated, nor usage of onboarding-illustration and empty-messages assets.",
+      "evidence": [
+        "frontend/src/components/navigation/HeaderBar.tsx",
+        "frontend/src/pages/Client/BrowseDiaristas.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User-initiated blocking via toggleBlockStatus (users can block/unblock other users themselves).",
+      "reason": "REQ-10 specifies blocking as an admin action ('If a user is blocked (by admin action) ...'), not a user-controlled block toggle.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Secret URL parameter-based admin initialization token (caffeineAdminToken) passed to _initializeAccessControlWithSecret.",
+      "reason": "BuildRequest only specifies an allowlist of admin principals configurable in backend; it does not request a URL-secret bootstrap token mechanism.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/navigation/BottomTabs.tsx",
+    "frontend/src/components/navigation/HeaderBar.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Admin/Dashboard.tsx",
+    "frontend/src/pages/Admin/Diaristas.tsx",
+    "frontend/src/pages/Admin/Reports.tsx",
+    "frontend/src/pages/Admin/Users.tsx",
+    "frontend/src/pages/Bookings/Detail.tsx",
+    "frontend/src/pages/Bookings/List.tsx",
+    "frontend/src/pages/Client/BrowseDiaristas.tsx",
+    "frontend/src/pages/Client/RequestBooking.tsx",
+    "frontend/src/pages/Diarista/EditProfile.tsx",
+    "frontend/src/pages/Diarista/PublicProfile.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/Messages/List.tsx",
+    "frontend/src/pages/Messages/Thread.tsx",
+    "frontend/src/pages/Notifications.tsx",
+    "frontend/src/pages/Onboarding.tsx",
+    "frontend/src/pages/Profile.tsx",
+    "frontend/src/pages/Subscription.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

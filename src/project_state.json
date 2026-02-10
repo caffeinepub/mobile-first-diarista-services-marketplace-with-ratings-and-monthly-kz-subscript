@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mobile marketplace app connecting users with diaristas for quick cleaning services, allowing users to choose providers by price, rate/review diaristas, and charging a monthly subscription fee of 5000 KZ to both users and diaristas to keep using the app.",
+  "architectural_notes": [
+    "Two-sided marketplace: separate roles/permissions and flows for clients and diaristas.",
+    "Recurring subscription enforcement: restrict access if monthly fee (5000 KZ) not paid by either role."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App logo mark, clean minimal house/cleaning motif (app-logo.dim_512x512.png)\n- Onboarding illustration showing a person booking a cleaning service on a phone, flat modern style (onboarding-illustration.dim_1200x800.png)\n- Empty state illustration for no search results, friendly minimal style (empty-search.dim_1200x800.png)\n- Empty state illustration for no messages, friendly minimal style (empty-messages.dim_1200x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-user-onboarding-with-two-account-roles-client-and-diarista-using-internet-identity-including-first-time-role-selection-and-editable-profile-data-name-phone-contact-info-city-service-area",
+      "title": "Implement user onboarding with two account roles (Client and Diarista) using Internet Identity, including first-time role selection and editable profile data (name, phone/contact info, city/service area).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-diarista-profile-management-diaristas-can-create-update-a-public-profile-with-bio-services-offered-base-price-in-kz-service-area-text-availability-schedule-and-photo-gallery-image-urls-or-uploaded-static-references",
+      "title": "Create diarista profile management: diaristas can create/update a public profile with bio, services offered, base price (in KZ), service area text, availability schedule, and photo gallery (image URLs or uploaded static references).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-browse-search-experience-for-clients-to-discover-diaristas-including-list-and-detail-views-with-filtering-and-sorting-by-price-average-rating-availability-and-service-type",
+      "title": "Implement a browse/search experience for clients to discover diaristas, including list and detail views with filtering and sorting by price, average rating, availability, and service type.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-service-request-booking-flow-clients-can-request-a-service-from-a-specific-diarista-by-selecting-date-time-entering-address-and-notes-and-confirming-price-diaristas-can-accept-decline-both-can-track-request-status",
+      "title": "Implement a service request/booking flow: clients can request a service from a specific diarista by selecting date/time, entering address and notes, and confirming price; diaristas can accept/decline; both can track request status.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-post-service-ratings-and-reviews-after-a-booking-is-marked-completed-clients-can-rate-the-diarista-1-5-and-leave-a-text-review-diarista-profiles-show-average-rating-and-recent-reviews",
+      "title": "Add post-service ratings and reviews: after a booking is marked completed, clients can rate the diarista (1–5) and leave a text review; diarista profiles show average rating and recent reviews.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-monthly-subscription-enforcement-for-both-clients-and-diaristas-require-a-fee-of-5000-kz-per-month-to-continue-using-the-app-and-restrict-key-actions-when-the-subscription-is-inactive-expired",
+      "title": "Implement monthly subscription enforcement for both Clients and Diaristas: require a fee of 5000 KZ per month to continue using the app, and restrict key actions when the subscription is inactive/expired.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-billing-subscription-ui-show-current-subscription-status-next-due-date-expiration-billing-history-entries-and-an-action-to-record-confirm-payment-for-the-next-month-suitable-for-later-payment-integration",
+      "title": "Provide a billing/subscription UI: show current subscription status, next due date/expiration, billing history entries, and an action to record/confirm payment for the next month (suitable for later payment integration).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-in-app-messaging-between-client-and-diarista-per-booking-using-asynchronous-message-threads-no-real-time-sockets-including-unread-indicators-and-basic-moderation-report-action",
+      "title": "Implement in-app messaging between client and diarista per booking using asynchronous message threads (no real-time sockets), including unread indicators and basic moderation/report action.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-in-app-notifications-non-push-for-key-events-booking-request-created-accepted-declined-completion-and-new-message-visible-in-a-notifications-panel",
+      "title": "Add in-app notifications (non-push) for key events: booking request created, accepted/declined, completion, and new message, visible in a notifications panel.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-safety-and-trust-features-allow-clients-to-report-a-diarista-and-allow-diaristas-to-report-clients-include-simple-reason-optional-note-expose-a-basic-block-flag-that-prevents-new-bookings-messages-between-blocked-parties",
+      "title": "Add safety and trust features: allow clients to report a diarista and allow diaristas to report clients; include simple reason + optional note; expose a basic block flag that prevents new bookings/messages between blocked parties.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-simple-admin-area-protected-by-an-allowlist-of-admin-principals-configurable-in-backend-to-review-manage-users-diarista-profiles-bookings-reports-and-subscription-status-overrides",
+      "title": "Create a simple admin area (protected by an allowlist of admin principals configurable in backend) to review/manage: users, diarista profiles, bookings, reports, and subscription status overrides.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-frontend-mobile-first-app-like-with-responsive-navigation-bottom-tab-bar-on-small-screens-clear-role-based-ia-client-vs-diarista-and-consistent-ux-for-booking-messaging-and-subscription-paywall-states",
+      "title": "Make the frontend mobile-first (app-like) with responsive navigation (bottom tab bar on small screens), clear role-based IA (Client vs Diarista), and consistent UX for booking, messaging, and subscription paywall states.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-coherent-visual-theme-for-the-app-colors-typography-spacing-components-appropriate-for-a-home-services-marketplace-and-apply-it-consistently-across-all-screens",
+      "title": "Establish a coherent visual theme for the app (colors, typography, spacing, components) appropriate for a home-services marketplace, and apply it consistently across all screens.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-to-support-branding-and-empty-states-and-render-them-in-the-ui-from-frontend-public-assets-generated-do-not-serve-images-from-the-backend",
+      "title": "Add generated static image assets to support branding and empty states, and render them in the UI from frontend/public/assets/generated (do not serve images from the backend).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User onboarding and account management (sign up/login, profile, contact info) for clients and diaristas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Diarista profiles including pricing, services offered, availability, location/service area, photos, and bio",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Search/browse diaristas with filters/sorting (price, rating, distance/area, availability, services)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Booking/request flow for services (select diarista, date/time, address, service details) with request status tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "In-app ratings and reviews for diaristas (post-service evaluation)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Monthly subscription billing: charge 5000 KZ per month to both clients and diaristas to continue using the app (recurring payments, access control on non-payment)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Payments and billing management (payment method capture, receipts/invoices, billing history)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "In-app chat/notifications between client and diarista (booking updates, reminders, confirmations)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Admin backoffice for managing users/diaristas, subscriptions, disputes/reports, and content moderation",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Mobile-first diarista services marketplace with ratings and monthly KZ subscription enforcement",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

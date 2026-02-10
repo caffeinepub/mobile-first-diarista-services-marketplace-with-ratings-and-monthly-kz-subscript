@@ -1,0 +1,306 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-user-onboarding-with-two-account-roles-client-and-diarista-using-internet-identity-including-first-time-role-selection-and-editable-profile-data-name-phone-contact-info-city-service-area",
+      "featureTitle": "Implement user onboarding with two account roles (Client and Diarista) using Internet Identity, including first-time role selection and editable profile data (name, phone/contact info, city/service area).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/pages/Onboarding.tsx",
+        "frontend/src/pages/Profile.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-diarista-profile-management-diaristas-can-create-update-a-public-profile-with-bio-services-offered-base-price-in-kz-service-area-text-availability-schedule-and-photo-gallery-image-urls-or-uploaded-static-references",
+      "featureTitle": "Create diarista profile management: diaristas can create/update a public profile with bio, services offered, base price (in KZ), service area text, availability schedule, and photo gallery (image URLs or uploaded static references).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Diarista/EditProfile.tsx",
+        "frontend/src/pages/Diarista/PublicProfile.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-browse-search-experience-for-clients-to-discover-diaristas-including-list-and-detail-views-with-filtering-and-sorting-by-price-average-rating-availability-and-service-type",
+      "featureTitle": "Implement a browse/search experience for clients to discover diaristas, including list and detail views with filtering and sorting by price, average rating, availability, and service type.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Client/BrowseDiaristas.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-service-request-booking-flow-clients-can-request-a-service-from-a-specific-diarista-by-selecting-date-time-entering-address-and-notes-and-confirming-price-diaristas-can-accept-decline-both-can-track-request-status",
+      "featureTitle": "Implement a service request/booking flow: clients can request a service from a specific diarista by selecting date/time, entering address and notes, and confirming price; diaristas can accept/decline; both can track request status.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Bookings/Detail.tsx",
+        "frontend/src/pages/Bookings/List.tsx",
+        "frontend/src/pages/Client/RequestBooking.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-post-service-ratings-and-reviews-after-a-booking-is-marked-completed-clients-can-rate-the-diarista-1-5-and-leave-a-text-review-diarista-profiles-show-average-rating-and-recent-reviews",
+      "featureTitle": "Add post-service ratings and reviews: after a booking is marked completed, clients can rate the diarista (1–5) and leave a text review; diarista profiles show average rating and recent reviews.",
+      "files": [
+        "frontend/src/pages/Bookings/Detail.tsx",
+        "frontend/src/pages/Diarista/PublicProfile.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-monthly-subscription-enforcement-for-both-clients-and-diaristas-require-a-fee-of-5000-kz-per-month-to-continue-using-the-app-and-restrict-key-actions-when-the-subscription-is-inactive-expired",
+      "featureTitle": "Implement monthly subscription enforcement for both Clients and Diaristas: require a fee of 5000 KZ per month to continue using the app, and restrict key actions when the subscription is inactive/expired.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Bookings/Detail.tsx",
+        "frontend/src/pages/Client/RequestBooking.tsx",
+        "frontend/src/pages/Diarista/EditProfile.tsx",
+        "frontend/src/pages/Subscription.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-billing-subscription-ui-show-current-subscription-status-next-due-date-expiration-billing-history-entries-and-an-action-to-record-confirm-payment-for-the-next-month-suitable-for-later-payment-integration",
+      "featureTitle": "Provide a billing/subscription UI: show current subscription status, next due date/expiration, billing history entries, and an action to record/confirm payment for the next month (suitable for later payment integration).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/BottomTabs.tsx",
+        "frontend/src/pages/Subscription.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-in-app-messaging-between-client-and-diarista-per-booking-using-asynchronous-message-threads-no-real-time-sockets-including-unread-indicators-and-basic-moderation-report-action",
+      "featureTitle": "Implement in-app messaging between client and diarista per booking using asynchronous message threads (no real-time sockets), including unread indicators and basic moderation/report action.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Bookings/Detail.tsx",
+        "frontend/src/pages/Bookings/List.tsx",
+        "frontend/src/pages/Messages/List.tsx",
+        "frontend/src/pages/Messages/Thread.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-in-app-notifications-non-push-for-key-events-booking-request-created-accepted-declined-completion-and-new-message-visible-in-a-notifications-panel",
+      "featureTitle": "Add in-app notifications (non-push) for key events: booking request created, accepted/declined, completion, and new message, visible in a notifications panel.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/HeaderBar.tsx",
+        "frontend/src/pages/Notifications.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-safety-and-trust-features-allow-clients-to-report-a-diarista-and-allow-diaristas-to-report-clients-include-simple-reason-optional-note-expose-a-basic-block-flag-that-prevents-new-bookings-messages-between-blocked-parties",
+      "featureTitle": "Add safety and trust features: allow clients to report a diarista and allow diaristas to report clients; include simple reason + optional note; expose a basic block flag that prevents new bookings/messages between blocked parties.",
+      "files": [
+        "frontend/src/pages/Bookings/Detail.tsx",
+        "frontend/src/pages/Client/RequestBooking.tsx",
+        "frontend/src/pages/Messages/Thread.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-simple-admin-area-protected-by-an-allowlist-of-admin-principals-configurable-in-backend-to-review-manage-users-diarista-profiles-bookings-reports-and-subscription-status-overrides",
+      "featureTitle": "Create a simple admin area (protected by an allowlist of admin principals configurable in backend) to review/manage: users, diarista profiles, bookings, reports, and subscription status overrides.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Admin/Dashboard.tsx",
+        "frontend/src/pages/Admin/Diaristas.tsx",
+        "frontend/src/pages/Admin/Reports.tsx",
+        "frontend/src/pages/Admin/Users.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-the-frontend-mobile-first-app-like-with-responsive-navigation-bottom-tab-bar-on-small-screens-clear-role-based-ia-client-vs-diarista-and-consistent-ux-for-booking-messaging-and-subscription-paywall-states",
+      "featureTitle": "Make the frontend mobile-first (app-like) with responsive navigation (bottom tab bar on small screens), clear role-based IA (Client vs Diarista), and consistent UX for booking, messaging, and subscription paywall states.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/navigation/BottomTabs.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-a-coherent-visual-theme-for-the-app-colors-typography-spacing-components-appropriate-for-a-home-services-marketplace-and-apply-it-consistently-across-all-screens",
+      "featureTitle": "Establish a coherent visual theme for the app (colors, typography, spacing, components) appropriate for a home-services marketplace, and apply it consistently across all screens.",
+      "files": [
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-to-support-branding-and-empty-states-and-render-them-in-the-ui-from-frontend-public-assets-generated-do-not-serve-images-from-the-backend",
+      "featureTitle": "Add generated static image assets to support branding and empty states, and render them in the UI from frontend/public/assets/generated (do not serve images from the backend).",
+      "files": [
+        "frontend/src/components/navigation/HeaderBar.tsx",
+        "frontend/src/pages/Client/BrowseDiaristas.tsx",
+        "frontend/src/pages/Messages/List.tsx",
+        "frontend/src/pages/Onboarding.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

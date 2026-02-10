@@ -1,0 +1,287 @@
+{
+  "kind": "build_request",
+  "title": "Mobile-first diarista services marketplace with ratings and monthly KZ subscription enforcement",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement user onboarding with two account roles (Client and Diarista) using Internet Identity, including first-time role selection and editable profile data (name, phone/contact info, city/service area).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Quero um APP mobile ... pessoas que procuram serviços rápidos de diaristas ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can sign in with Internet Identity and is prompted once to choose Client or Diarista role.",
+        "Users can view and edit their profile information after onboarding.",
+        "Backend persists user role and profile data and returns it on subsequent sessions."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create diarista profile management: diaristas can create/update a public profile with bio, services offered, base price (in KZ), service area text, availability schedule, and photo gallery (image URLs or uploaded static references).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...podendo escolher a diarista com o preço de seu agrado..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Diaristas can save a profile including at least: bio, services list, base price in KZ, service area, and availability.",
+        "Clients can view a diarista’s public profile page with price and rating summary.",
+        "Backend validates required fields for publishing a diarista profile."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a browse/search experience for clients to discover diaristas, including list and detail views with filtering and sorting by price, average rating, availability, and service type.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...podendo escolher a diarista com o preço de seu agrado..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clients can see a list of diaristas with at least: name, base price (KZ), average rating, and service area.",
+        "Clients can filter by service type and availability and sort by price and rating.",
+        "Selecting a diarista opens a detail page showing full profile information."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a service request/booking flow: clients can request a service from a specific diarista by selecting date/time, entering address and notes, and confirming price; diaristas can accept/decline; both can track request status.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...serviços rápidos de diaristas..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clients can create a booking request tied to a diarista with date/time and address fields.",
+        "Diaristas can view incoming requests and accept or decline them.",
+        "Both sides see a booking timeline/status (e.g., Requested, Accepted, Declined, Completed, Cancelled).",
+        "Backend stores bookings and enforces that only involved parties can view details."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add post-service ratings and reviews: after a booking is marked completed, clients can rate the diarista (1–5) and leave a text review; diarista profiles show average rating and recent reviews.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...podendo avaliar a diarista..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A client can submit exactly one review per completed booking.",
+        "Diarista profile shows average rating computed from all reviews and a list of recent reviews.",
+        "Backend prevents reviews for non-completed bookings and prevents non-clients from reviewing."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement monthly subscription enforcement for both Clients and Diaristas: require a fee of 5000 KZ per month to continue using the app, and restrict key actions when the subscription is inactive/expired.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...política de mensalmente retirar do usuário e da diarista 5000 KZ para que ambos possam continuar usando o APP."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend tracks subscription status per user role with at least: lastPaidAt, expiresAt, and active flag.",
+        "When subscription is expired, the user can still sign in and view a paywall/status screen, but cannot create bookings (client) or accept bookings / publish profile (diarista).",
+        "Subscription amount is fixed at 5000 KZ/month and is displayed consistently in UI."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Provide a billing/subscription UI: show current subscription status, next due date/expiration, billing history entries, and an action to record/confirm payment for the next month (suitable for later payment integration).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...mensalmente retirar... 5000 KZ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can open a Subscription/Billing page from navigation.",
+        "The page shows active/expired status and expiration date.",
+        "A user can trigger a ‘Mark as paid’/‘Renew’ flow that updates backend subscription dates and logs a billing history entry."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement in-app messaging between client and diarista per booking using asynchronous message threads (no real-time sockets), including unread indicators and basic moderation/report action.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "New feature requests: In-app chat/notifications between client and diarista (booking updates, reminders, confirmations)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each booking has an associated message thread visible only to the client and the diarista.",
+        "Users can send and read messages; UI updates via polling/refresh (no WebSockets).",
+        "Unread count or indicator is shown in the booking list or messages view."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add in-app notifications (non-push) for key events: booking request created, accepted/declined, completion, and new message, visible in a notifications panel.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "New feature requests: In-app chat/notifications... (booking updates, reminders, confirmations)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Notifications are created by backend on booking status changes and new messages.",
+        "Users can view a list of notifications and mark them as read.",
+        "Notifications are scoped to the signed-in user only."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add safety and trust features: allow clients to report a diarista and allow diaristas to report clients; include simple reason + optional note; expose a basic block flag that prevents new bookings/messages between blocked parties.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "New feature requests: Admin backoffice for managing users/diaristas, subscriptions, disputes/reports, and content moderation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can submit a report against the counterparty from a booking detail page.",
+        "Backend stores reports with reporter, reported, reason, note, and timestamp.",
+        "If a user is blocked (by admin action), new bookings/messages involving them are prevented and the UI shows an appropriate restriction message."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a simple admin area (protected by an allowlist of admin principals configurable in backend) to review/manage: users, diarista profiles, bookings, reports, and subscription status overrides.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "New feature requests: Admin backoffice for managing users/diaristas, subscriptions, disputes/reports, and content moderation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only allowlisted admin principals can access admin endpoints and UI screens.",
+        "Admin can list users and view their role, subscription status, and created content counts.",
+        "Admin can view reports and mark them resolved and optionally block/unblock an account.",
+        "Admin can override subscription (set active/expiry) for troubleshooting."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Make the frontend mobile-first (app-like) with responsive navigation (bottom tab bar on small screens), clear role-based IA (Client vs Diarista), and consistent UX for booking, messaging, and subscription paywall states.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Quero um APP mobile ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Primary flows are usable on a phone-sized viewport without horizontal scrolling.",
+        "Navigation adapts to mobile with a bottom tab bar or equivalent pattern.",
+        "Role-based menus show only relevant actions (e.g., “Find Diaristas” for Clients; “My Requests” for Diaristas)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Establish a coherent visual theme for the app (colors, typography, spacing, components) appropriate for a home-services marketplace, and apply it consistently across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app uses a consistent design system (typography scale, button styles, cards, form inputs, spacing).",
+        "The chosen palette is not primarily blue/purple.",
+        "Key screens (browse, profile, booking, subscription, messages) share consistent layout patterns."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add generated static image assets to support branding and empty states, and render them in the UI from frontend/public/assets/generated (do not serve images from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "At least the app logo is shown in the header/onboarding and at least one empty-state illustration is used in a list screen when there is no data."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use a single Motoko actor for all backend logic (no multi-canister backend).",
+    "Do not edit frontend files under immutablePaths; compose UI using existing components instead.",
+    "Do not implement WebSockets or real-time push; messaging/notifications must work with polling or manual refresh.",
+    "No third-party auth providers; only Internet Identity for sign-in."
+  ],
+  "nonGoals": [
+    "Native iOS/Android packaging and app store submission.",
+    "GPS-based location, maps, or geolocation distance calculations.",
+    "External database usage or off-chain hosting dependencies.",
+    "Push notifications (APNs/FCM) and SMS/email notifications."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App logo mark, clean minimal house/cleaning motif (app-logo.dim_512x512.png)",
+      "Onboarding illustration showing a person booking a cleaning service on a phone, flat modern style (onboarding-illustration.dim_1200x800.png)",
+      "Empty state illustration for no search results, friendly minimal style (empty-search.dim_1200x800.png)",
+      "Empty state illustration for no messages, friendly minimal style (empty-messages.dim_1200x800.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for any user-facing text in the build request."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

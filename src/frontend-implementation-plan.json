@@ -1,0 +1,572 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Mobile-first Diarista marketplace (frontend-only plan)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Internet Identity onboarding with first-time role selection (Client/Diarista) and editable user profile (name/phone/city).",
+      "acceptanceCriteria": [
+        "A user can sign in with Internet Identity and is prompted once to choose Client or Diarista role.",
+        "Users can view and edit their profile information after onboarding.",
+        "Backend persists user role and profile data and returns it on subsequent sessions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell and routing that requires Internet Identity before showing authenticated application screens; wire onboarding and profile routes into navigation. Use the authorization component’s frontend guidance for login/profile setup flow. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a Login/Logout button using the existing useInternetIdentity hook; clear cached React Query data on logout per the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Implement React Query hooks for getCallerUserProfile/saveCallerUserProfile using useActor, following the authorization component’s pattern to prevent profile setup modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Onboarding.tsx",
+          "operation": "create",
+          "description": "Create first-time onboarding UI that prompts for name, phone, city/service area, and a one-time role selection (Client vs Diarista), then saves via saveCallerUserProfile. Include the onboarding illustration asset in the layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Profile.tsx",
+          "operation": "create",
+          "description": "Create profile view/edit screen allowing users to update name, phone/contact info, and city/service area; read/write via getCallerUserProfile/saveCallerUserProfile and show friendly error handling for authorization traps. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Diarista profile management (create/update) and client-visible public diarista profile page.",
+      "acceptanceCriteria": [
+        "Diaristas can save a profile including at least: bio, services list, base price in KZ, service area, and availability.",
+        "Clients can view a diarista’s public profile page with price and rating summary.",
+        "Backend validates required fields for publishing a diarista profile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDiaristaProfiles.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch diarista lists/details (getAllDiaristas/getDiaristaById/getDiaristasByService) and a mutation wrapper for registerDiarista; normalize/format service types and KZ price display for UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Diarista/EditProfile.tsx",
+          "operation": "create",
+          "description": "Create diarista-only profile editor form for bio, services offered, base price in KZ, service area text, availability schedule, and photo gallery using image URLs/static references. Wire saving via registerDiarista and show validation errors returned from backend. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Diarista/PublicProfile.tsx",
+          "operation": "create",
+          "description": "Create public diarista profile detail page that renders all profile data, including price summary and placeholders for rating summary/recent reviews (to be populated when reviews capability is available). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/diarista/AvailabilityEditor.tsx",
+          "operation": "create",
+          "description": "Add a reusable availability schedule editor UI for diaristas that edits the Availability[] structure in a mobile-friendly way. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/diarista/ServicesOfferedSelector.tsx",
+          "operation": "create",
+          "description": "Add a service type selector UI supporting the ServiceType variants (cleaning, deep clean, ironing, laundry, window cleaning, other). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register routes for diarista profile edit and public profile detail, and wire role-based navigation entries so only Diaristas see the edit profile entry. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Client browse/search with diarista list + detail views, including filtering and sorting by price, rating, availability, and service type.",
+      "acceptanceCriteria": [
+        "Clients can see a list of diaristas with at least: name, base price (KZ), average rating, and service area.",
+        "Clients can filter by service type and availability and sort by price and rating.",
+        "Selecting a diarista opens a detail page showing full profile information."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Client/BrowseDiaristas.tsx",
+          "operation": "create",
+          "description": "Create client browse page that lists diaristas (name, base price in KZ, service area) with UI controls for service-type filter and sorting by price/rating; include placeholders for rating/availability sorting if backend data is not yet available. Show empty-search illustration when no results. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/diarista/DiaristaCard.tsx",
+          "operation": "create",
+          "description": "Create a mobile-first card component for diarista list items (name, price, service area, rating summary placeholder) and link to the diarista public profile route. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/search/SearchFilters.tsx",
+          "operation": "create",
+          "description": "Add a reusable filter/sort bar component that supports service type selection, basic availability filter controls (UI-only if necessary), and sort dropdown for price/rating. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the browse/search route into client navigation (role-based) and ensure diarista detail navigation opens the public profile view. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Service request/booking flow UI (request, accept/decline, and status tracking) with mobile-first screens.",
+      "acceptanceCriteria": [
+        "Clients can create a booking request tied to a diarista with date/time and address fields.",
+        "Diaristas can view incoming requests and accept or decline them.",
+        "Both sides see a booking timeline/status (e.g., Requested, Accepted, Declined, Completed, Cancelled).",
+        "Backend stores bookings and enforces that only involved parties can view details."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/bookings.ts",
+          "operation": "create",
+          "description": "Create a frontend bookings service wrapper that calls backend booking capabilities when available (feature-detect methods on the actor and show a user-friendly 'not available yet' state if missing); keep types and mapping isolated for later backend integration. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useBookings.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing bookings, fetching a booking detail, creating a booking request, and accepting/declining; implement refresh/poll helpers for status updates (no WebSockets). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Bookings/List.tsx",
+          "operation": "create",
+          "description": "Create a role-aware bookings list page: clients see their requests; diaristas see incoming requests; show statuses and a quick navigation into details; include empty-state messaging. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Bookings/Detail.tsx",
+          "operation": "create",
+          "description": "Create booking detail page with a status timeline UI, request metadata (date/time, address, notes, confirmed price), and action buttons (accept/decline for diarista, cancel for client when appropriate). Also provide entry points to chat and report flows from this page. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Client/RequestBooking.tsx",
+          "operation": "create",
+          "description": "Create a client booking request form reachable from a specific diarista profile: date/time picker, address, notes, and price confirmation in KZ; disable submission when subscription is inactive (via subscription gate). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register booking routes (list, detail, create-from-diarista) and wire navigation for both roles (e.g., 'My Bookings' for clients and 'My Requests' for diaristas). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Post-service ratings & reviews UI (one review per completed booking) and display on diarista profiles.",
+      "acceptanceCriteria": [
+        "A client can submit exactly one review per completed booking.",
+        "Diarista profile shows average rating computed from all reviews and a list of recent reviews.",
+        "Backend prevents reviews for non-completed bookings and prevents non-clients from reviewing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/reviews.ts",
+          "operation": "create",
+          "description": "Create a reviews service wrapper that integrates with backend review capabilities when present (feature-detect actor methods); include UI-safe error translation for authorization/validation failures. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/reviews/ReviewForm.tsx",
+          "operation": "create",
+          "description": "Add a review submission form (rating 1–5 and text) intended to be shown only for completed bookings and only for clients; enforce one-review-per-booking on the UI using fetched booking state and backend response. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/reviews/ReviewsList.tsx",
+          "operation": "create",
+          "description": "Add a recent reviews list component for diarista public profile; show average rating + recent reviews with graceful empty state when none. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Bookings/Detail.tsx",
+          "operation": "modify",
+          "description": "Wire ReviewForm into booking detail so clients can review after completion, and show existing review state when already reviewed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Diarista/PublicProfile.tsx",
+          "operation": "modify",
+          "description": "Render average rating and recent reviews section using ReviewsList, with placeholders if backend review data is not yet available. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Subscription enforcement UX: show paywall/status and restrict key actions when subscription is inactive/expired; consistently display 5000 KZ/month.",
+      "acceptanceCriteria": [
+        "Backend tracks subscription status per user role with at least: lastPaidAt, expiresAt, and active flag.",
+        "When subscription is expired, the user can still sign in and view a paywall/status screen, but cannot create bookings (client) or accept bookings / publish profile (diarista).",
+        "Subscription amount is fixed at 5000 KZ/month and is displayed consistently in UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/constants/billing.ts",
+          "operation": "create",
+          "description": "Define subscription constants used across UI, including the fixed amount (5000 KZ/month) and shared copy strings (English user-facing text). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/services/subscription.ts",
+          "operation": "create",
+          "description": "Create a subscription service wrapper that integrates with backend subscription capabilities when present (feature-detect actor methods); provide a consistent interface for status, history, and renew action. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSubscription.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for subscription status and billing history, plus a mutation for renew/mark-as-paid; include refresh behavior for manual polling/refresh without WebSockets. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/subscription/SubscriptionGate.tsx",
+          "operation": "create",
+          "description": "Create a reusable guard component that blocks key actions when subscription is inactive (client: create booking; diarista: accept booking/publish profile) and routes users to the subscription page/paywall. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Subscription.tsx",
+          "operation": "create",
+          "description": "Create a paywall/status screen that is accessible after sign-in even when expired; show active/expired status, expiration/next due date when available, and call-to-action to renew. Always display 5000 KZ/month consistently. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Client/RequestBooking.tsx",
+          "operation": "modify",
+          "description": "Enforce subscription gating for clients attempting to create bookings using SubscriptionGate and/or disabled submit states with clear messaging. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Diarista/EditProfile.tsx",
+          "operation": "modify",
+          "description": "Enforce subscription gating for diaristas attempting to publish/update public profile when subscription is inactive using SubscriptionGate and/or disabled save states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Bookings/Detail.tsx",
+          "operation": "modify",
+          "description": "Enforce subscription gating for diaristas accepting bookings when subscription is inactive (disable accept action and show restriction message). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Subscription/Billing page into the authenticated navigation and ensure paywall route is reachable from any restricted action. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Billing/subscription page UI with status, expiry date, billing history, and a 'Mark as paid/Renew' action for later payment integration.",
+      "acceptanceCriteria": [
+        "Users can open a Subscription/Billing page from navigation.",
+        "The page shows active/expired status and expiration date.",
+        "A user can trigger a ‘Mark as paid’/‘Renew’ flow that updates backend subscription dates and logs a billing history entry."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/subscription/BillingHistoryList.tsx",
+          "operation": "create",
+          "description": "Create a billing history list component that renders entries from the subscription hooks, including empty states and a manual refresh button (no push). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Subscription.tsx",
+          "operation": "modify",
+          "description": "Add billing history section and a 'Mark as paid/Renew' flow with confirmation UI and optimistic/disabled states while updating; show friendly errors if backend capability is missing/not yet implemented. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/navigation/BottomTabs.tsx",
+          "operation": "create",
+          "description": "Add a mobile bottom tab bar entry to reach the Subscription/Billing screen quickly (role-aware). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the Subscription/Billing page is linked from navigation (bottom tabs + optional header menu) and is accessible for both roles. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "In-app messaging per booking with async threads (no WebSockets), unread indicators, and a basic report action entry point.",
+      "acceptanceCriteria": [
+        "Each booking has an associated message thread visible only to the client and the diarista.",
+        "Users can send and read messages; UI updates via polling/refresh (no WebSockets).",
+        "Unread count or indicator is shown in the booking list or messages view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/messages.ts",
+          "operation": "create",
+          "description": "Create a messages service wrapper integrating with backend messaging capabilities when present (feature-detect actor methods); support listing threads per booking, reading messages, sending messages, and marking read. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useMessages.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for fetching message threads and sending messages; include a polling/refetch strategy (interval-based or manual refresh) with no WebSockets. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Messages/Thread.tsx",
+          "operation": "create",
+          "description": "Create booking-scoped message thread UI (chat-like) with send box and manual refresh; include restricted-access messaging states when blocked/subscription inactive. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Messages/List.tsx",
+          "operation": "create",
+          "description": "Create messages/threads list UI with unread indicators; show empty-messages illustration when there are no threads. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Bookings/Detail.tsx",
+          "operation": "modify",
+          "description": "Wire 'Messages' entry point from booking detail to the thread route for that booking, and show an unread indicator if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Bookings/List.tsx",
+          "operation": "modify",
+          "description": "Add unread indicator surface (badge/dot) for each booking row when there are unread messages (via messages hook). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register messages routes (threads list + thread detail) and add role-aware navigation access. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "In-app notifications panel (non-push) for booking/message events with mark-as-read behavior.",
+      "acceptanceCriteria": [
+        "Notifications are created by backend on booking status changes and new messages.",
+        "Users can view a list of notifications and mark them as read.",
+        "Notifications are scoped to the signed-in user only."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/notifications.ts",
+          "operation": "create",
+          "description": "Create a notifications service wrapper integrating with backend notification capabilities when present (feature-detect actor methods); support list + mark-as-read, and expose a count for UI badges. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useNotifications.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for notifications list and unread count, with manual refresh/polling support (no push). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Notifications.tsx",
+          "operation": "create",
+          "description": "Create a notifications panel/page listing events with read/unread styling and a 'mark read' action; include friendly fallback states if backend capability is missing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/navigation/HeaderBar.tsx",
+          "operation": "create",
+          "description": "Add a header bar with app logo, title, and a notifications icon/badge (using unread count hook) that navigates to Notifications page. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the Notifications route and wire entry from the header/navigation; ensure it is accessible post-login for both roles. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Safety & trust UI: report counterparty from booking detail and show restrictions when blocked (prevent new bookings/messages).",
+      "acceptanceCriteria": [
+        "A user can submit a report against the counterparty from a booking detail page.",
+        "Backend stores reports with reporter, reported, reason, note, and timestamp.",
+        "If a user is blocked (by admin action), new bookings/messages involving them are prevented and the UI shows an appropriate restriction message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/safety.ts",
+          "operation": "create",
+          "description": "Create a safety service wrapper using available backend capability isUserBlocked/toggleBlockStatus and integrating with report submission capability when present (feature-detect actor methods); return UI-friendly error states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useBlocking.ts",
+          "operation": "create",
+          "description": "Add hooks for checking block status between the signed-in user and another principal (e.g., booking counterparty), caching results and exposing a boolean to gate UI actions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/safety/ReportDialog.tsx",
+          "operation": "create",
+          "description": "Create a report dialog/form (reason + optional note) to be launched from booking detail; submit via safety service (feature-detect backend report capability) and show confirmation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/safety/BlockedNotice.tsx",
+          "operation": "create",
+          "description": "Create a reusable banner that explains restrictions when a party is blocked, and disable booking/message actions accordingly. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Bookings/Detail.tsx",
+          "operation": "modify",
+          "description": "Add 'Report user' action that opens ReportDialog; check block status (isUserBlocked) and show BlockedNotice; prevent starting messages / creating follow-up actions when blocked. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Messages/Thread.tsx",
+          "operation": "modify",
+          "description": "Disable sending messages and show BlockedNotice when blocked, based on block status hook. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Client/RequestBooking.tsx",
+          "operation": "modify",
+          "description": "Prevent creating bookings for blocked parties (check isUserBlocked against diarista principal) and show a clear restriction message. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Admin area UI (allowlisted in backend) to review/manage users and diarista profiles and support moderation actions available in the current backend interface.",
+      "acceptanceCriteria": [
+        "Only allowlisted admin principals can access admin endpoints and UI screens.",
+        "Admin can list users and view their role, subscription status, and created content counts.",
+        "Admin can view reports and mark them resolved and optionally block/unblock an account.",
+        "Admin can override subscription (set active/expiry) for troubleshooting."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAdmin.ts",
+          "operation": "create",
+          "description": "Implement admin hooks using isCallerAdmin/adminGetAllUserProfiles/adminGetAllDiaristas/adminDeleteUserProfile/adminDeleteDiarista; provide role-guarded query enabling and handle authorization errors gracefully. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminGate.tsx",
+          "operation": "create",
+          "description": "Create an admin-only guard that checks isCallerAdmin and shows an access denied screen for non-admins; follow authorization component guidance for handling authorization failures. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Admin/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create an admin dashboard landing page linking to Users and Diaristas management views; include status summaries based on available data. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Admin/Users.tsx",
+          "operation": "create",
+          "description": "Create admin users list UI showing each user profile (name/phone/city/role) using adminGetAllUserProfiles, with a delete action via adminDeleteUserProfile. Include placeholders for subscription status/overrides if backend capability is not yet available in the actor. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Admin/Diaristas.tsx",
+          "operation": "create",
+          "description": "Create admin diaristas list UI using adminGetAllDiaristas, showing key profile fields and a delete action via adminDeleteDiarista. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Admin/Reports.tsx",
+          "operation": "create",
+          "description": "Create an admin reports moderation page UI scaffold (list, resolve, block/unblock controls) with graceful fallback messaging until backend report/admin moderation capabilities are available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register /admin routes (dashboard/users/diaristas/reports) guarded by AdminGate; add an 'Admin' navigation entry that only renders when isCallerAdmin is true. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Mobile-first app-like frontend with responsive navigation (bottom tabs on small screens) and role-based information architecture for core flows.",
+      "acceptanceCriteria": [
+        "Primary flows are usable on a phone-sized viewport without horizontal scrolling.",
+        "Navigation adapts to mobile with a bottom tab bar or equivalent pattern.",
+        "Role-based menus show only relevant actions (e.g., “Find Diaristas” for Clients; “My Requests” for Diaristas)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/navigation/BottomTabs.tsx",
+          "operation": "modify",
+          "description": "Implement a responsive bottom tab bar pattern (shown on small viewports) and ensure tabs are role-based (Client: Find Diaristas, Bookings, Messages, Billing; Diarista: My Requests, Profile, Messages, Billing). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a mobile-first layout wrapper that includes HeaderBar and BottomTabs, provides safe-area spacing, and ensures consistent screen padding and max widths without horizontal scrolling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Add an auth gate component to require Internet Identity login before accessing app data screens; show a friendly login screen otherwise and ensure cached data is cleared on logout. Use the authorization component’s frontend guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useRoleIA.ts",
+          "operation": "create",
+          "description": "Create a small helper hook that derives role-aware navigation items from the current UserProfile.role, and falls back to onboarding if profile is missing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all authenticated routes with AppLayout and RequireAuth, and ensure role-specific default landing routes are applied (Client -> browse, Diarista -> bookings/profile). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Coherent visual theme (non blue/purple) with consistent typography, spacing, and reusable components across key screens.",
+      "acceptanceCriteria": [
+        "The app uses a consistent design system (typography scale, button styles, cards, form inputs, spacing).",
+        "The chosen palette is not primarily blue/purple.",
+        "Key screens (browse, profile, booking, subscription, messages) share consistent layout patterns."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind CSS variables defining a coherent theme suitable for home-services (e.g., warm neutrals + green/orange accents; avoid primarily blue/purple). Ensure consistent typography scale, form styles, and spacing primitives. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extension (if needed) to support the chosen palette and component styling tokens used by shadcn/ui variables; keep palette non blue/purple dominant. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ui/DesignSystemPreview.tsx",
+          "operation": "create",
+          "description": "Add a small internal preview component (not necessarily routed) used during development to validate consistent button, card, input, and spacing patterns across the app. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout patterns (header height, content padding, card surfaces) across all screens via the shared layout component. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add generated static branding/empty-state images under frontend/public/assets/generated and render them in the UI (no backend image serving).",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "At least the app logo is shown in the header/onboarding and at least one empty-state illustration is used in a list screen when there is no data."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated app logo image asset at frontend/public/assets/generated/app-logo.dim_512x512.png and ensure it is treated as a static public asset (no backend serving). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/onboarding-illustration.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add the generated onboarding illustration at frontend/public/assets/generated/onboarding-illustration.dim_1200x800.png for use on the onboarding screen. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/empty-search.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add the generated empty-search illustration at frontend/public/assets/generated/empty-search.dim_1200x800.png for use on the client browse/search screen when there are no results. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/empty-messages.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add the generated empty-messages illustration at frontend/public/assets/generated/empty-messages.dim_1200x800.png for use on the messages list screen when there are no threads. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/navigation/HeaderBar.tsx",
+          "operation": "modify",
+          "description": "Render the app logo from frontend/public/assets/generated/app-logo.dim_512x512.png in the header and ensure it appears on authenticated screens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Onboarding.tsx",
+          "operation": "modify",
+          "description": "Render the onboarding illustration from frontend/public/assets/generated/onboarding-illustration.dim_1200x800.png and include the logo for branding continuity. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Client/BrowseDiaristas.tsx",
+          "operation": "modify",
+          "description": "Render the empty state illustration from frontend/public/assets/generated/empty-search.dim_1200x800.png when the diarista list is empty after filtering/search. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Messages/List.tsx",
+          "operation": "modify",
+          "description": "Render the empty state illustration from frontend/public/assets/generated/empty-messages.dim_1200x800.png when no message threads exist. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}
